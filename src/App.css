@@ -1,187 +1,282 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap");
+
+:root {
+  --rose: #ec4899;
+  --rose-clair: #f9a8d4;
+  --rose-pale: #fdf2f8;
+  --violet: #8b5cf6;
+  --violet-clair: #c4b5fd;
+  --violet-pale: #f5f3ff;
+  --texte: #5b3a6b;
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+  background: var(--rose-pale);
+  color: var(--texte);
+}
+
 /* Header */
 .header {
-    background: #ebebeb;
-    text-align: center;
-    padding: 24px 16px;
-  }
-  
-  .header h1 {
-    color: #3a6a8a;
-    margin: 0 0 8px;
-  }
-  
-  .header p {
-    color: #666;
-    margin: 0;
-  }
-  
-  /* Navbar */
-  .navbar {
-    background: #6aaee9;
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    padding: 14px;
-  }
-  
-  .navbar a {
-    color: white;
-    text-decoration: none;
-    font-size: 15px;
-  }
-  
-  .navbar a:hover {
-    text-decoration: underline;
-  }
-  
-  /* Zone des fiches */
-  .container {
-    background: #f0f0f0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 24px;
-    padding: 32px 20px;
-  }
-  
-  /* Fiche étudiant */
-  .card {
-    background: white;
-    color: #333;
-    width: 320px;
-    padding: 24px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    text-align: center;
-  }
-  
-  .card h1 {
-    color: #6aaee9;
-    font-size: 28px;
-    margin: 0 0 16px;
-  }
-  
-  .card p {
-    margin: 8px 0;
-    font-size: 15px;
-  }
-  
-  /* Footer */
-  .footer {
-    background: #333;
-    color: white;
-    text-align: center;
-    padding: 16px;
-  }
-  
-  .footer p {
-    margin: 0;
-    font-size: 14px;
-  }
+  background: linear-gradient(135deg, var(--rose-clair), var(--violet-clair));
+  text-align: center;
+  padding: 28px 16px;
+}
 
-  .card img {
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 12px;
-  }
-  .actions {
-    background: #f0f0f0;
-    text-align: center;
-    padding: 16px 0 0;
-  }
-  
-  .actions button {
-    background: #6aaee9;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 16px;
-    font-size: 14px;
-    cursor: pointer;
-  }
-  .card button {
-    background: #6aaee9;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 12px;
-    margin: 12px 4px 0;
-    font-size: 13px;
-    cursor: pointer;
-  }
-  .actions input {
-    padding: 10px 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 14px;
-    width: 240px;
-    margin-right: 8px;
-  }
-  .student-form {
-    max-width: 500px;
-    margin: 20px auto;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    background-color: #f8f9fa;
-    color: #333;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    box-sizing: border-box;
-  }
-  
-  .student-form h2 {
-    text-align: center;
-    margin: 0 0 8px;
-  }
-  
-  .student-form label {
-    font-weight: bold;
-    font-size: 14px;
-  }
-  
-  .student-form input,
-  .student-form select {
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 14px;
-    box-sizing: border-box;
-  }
-  
-  .student-form input:focus,
-  .student-form select:focus {
-    border-color: #6aaee9;
-    outline: none;
-  }
-  
-  .student-form button {
-    background: #6aaee9;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 10px;
-    font-size: 15px;
-    cursor: pointer;
-    margin-top: 8px;
-  }
-  
-  .student-form button:hover {
-    background: #4f95d4;
-  }
-  .student-form .annuler {
-    background: #999;
-  }
-  
-  .student-form .annuler:hover {
-    background: #777;
-  }
-  .student-form .erreur {
-    color: #d93025;
-    font-size: 13px;
-    margin: -4px 0 0;
-  }
+.header h1 {
+  color: white;
+  margin: 0 0 8px;
+  font-size: 30px;
+  text-shadow: 0 2px 6px rgba(139, 92, 246, 0.35);
+}
+
+.header p {
+  color: white;
+  margin: 0;
+  opacity: 0.95;
+}
+
+/* Navbar */
+.navbar {
+  background: var(--violet);
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 20px;
+  transition: background 0.2s;
+}
+
+.navbar a:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Recherche */
+.actions {
+  text-align: center;
+  padding: 16px 0 0;
+}
+
+.actions input {
+  padding: 10px 18px;
+  border: 2px solid var(--rose-clair);
+  border-radius: 25px;
+  font-size: 14px;
+  font-family: inherit;
+  width: 280px;
+  max-width: 90%;
+  color: var(--texte);
+  background: white;
+  box-sizing: border-box;
+}
+
+.actions input:focus {
+  outline: none;
+  border-color: var(--rose);
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.15);
+}
+
+/* Zone des fiches */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding: 28px 20px;
+}
+
+/* Fiche étudiant */
+.card {
+  background: white;
+  color: var(--texte);
+  width: 320px;
+  padding: 24px;
+  border: 2px solid #fbcfe8;
+  border-radius: 24px;
+  box-shadow: 0 6px 18px rgba(236, 72, 153, 0.15);
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.25);
+}
+
+.card h1 {
+  color: var(--rose);
+  font-size: 24px;
+  margin: 0 0 14px;
+}
+
+.card p {
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+.card img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--rose-clair);
+  margin-bottom: 12px;
+}
+
+.card button {
+  background: linear-gradient(135deg, var(--rose), var(--violet));
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 14px;
+  margin: 10px 4px 0;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.card button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.card a,
+.detail a {
+  color: var(--violet);
+  font-weight: 600;
+}
+
+/* Formulaire */
+.student-form {
+  max-width: 500px;
+  margin: 24px auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: white;
+  color: var(--texte);
+  border: 2px solid #e9d5ff;
+  border-radius: 24px;
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.15);
+  box-sizing: border-box;
+}
+
+.student-form h2 {
+  text-align: center;
+  color: var(--violet);
+  margin: 0 0 8px;
+}
+
+.student-form label {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.student-form input,
+.student-form select {
+  padding: 10px 12px;
+  border: 2px solid #e9d5ff;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--texte);
+  background: var(--violet-pale);
+  box-sizing: border-box;
+}
+
+.student-form input:focus,
+.student-form select:focus {
+  border-color: var(--rose);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.15);
+}
+
+.student-form button {
+  background: linear-gradient(135deg, var(--rose), var(--violet));
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 11px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.student-form button:hover {
+  transform: scale(1.02);
+  opacity: 0.92;
+}
+
+.student-form .annuler {
+  background: var(--violet-clair);
+}
+
+.student-form .erreur {
+  color: #e11d48;
+  font-size: 13px;
+  margin: -4px 0 0;
+}
+
+/* Pages (Home, Contact, NotFound, Détail) */
+.page {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 24px;
+  background: white;
+  color: var(--texte);
+  border: 2px solid #fbcfe8;
+  border-radius: 24px;
+  box-shadow: 0 6px 18px rgba(236, 72, 153, 0.15);
+  box-sizing: border-box;
+}
+
+.page h2 {
+  color: var(--violet);
+  margin-top: 0;
+}
+
+.page a {
+  color: var(--rose);
+  font-weight: 600;
+}
+
+.detail {
+  text-align: center;
+}
+
+.detail img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--rose-clair);
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(135deg, var(--violet), var(--rose));
+  color: white;
+  text-align: center;
+  padding: 16px;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 14px;
+}
