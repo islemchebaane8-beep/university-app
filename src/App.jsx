@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./App.css";
 import Header from "./components/Header.jsx";
 import Navbar from "./components/Navbar.jsx";
+import StudentForm from "./components/StudentForm.jsx";
 import StudentCard from "./components/StudentCard.jsx";
 import Footer from "./components/Footer.jsx";
 import image1 from "./assets/imag1.jpg";
@@ -49,22 +50,16 @@ function App() {
   ]);
 
   const [recherche, setRecherche] = useState("");
+  const [etudiantAModifier, setEtudiantAModifier] = useState(null);
 
-  function ajouterEtudiant() {
-    const nouvelEtudiant = {
+  function ajouterEtudiant(nouvelEtudiant) {
+    const etudiantAvecId = {
+      ...nouvelEtudiant,
       id: Date.now(),
-      prenom: "Yassine",
-      nom: "Ben Salem",
-      email: "yassine.bensalem@gmail.com",
-      telephone: "+216 44 444 444",
-      filiere: "Génie Logiciel et Systèmes d'Information",
-      anneeEtude: "2ème année",
-      groupe: "GLSI 1",
-      ville: "Sfax",
-      image: image1,
+      image: nouvelEtudiant.image || image1,
     };
 
-    setEtudiants([...etudiants, nouvelEtudiant]);
+    setEtudiants([...etudiants, etudiantAvecId]);
   }
 
   function supprimerEtudiant(id) {
@@ -73,18 +68,18 @@ function App() {
     );
   }
 
-  function modifierEtudiant(id) {
-    const nouveauPrenom = prompt("Saisir le nouveau prénom :");
+  function modifierEtudiant(etudiant) {
+    setEtudiantAModifier(etudiant);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
-    if (nouveauPrenom !== null && nouveauPrenom.trim() !== "") {
-      setEtudiants((anciensEtudiants) =>
-        anciensEtudiants.map((etudiant) =>
-          etudiant.id === id
-            ? { ...etudiant, prenom: nouveauPrenom.trim() }
-            : etudiant
-        )
-      );
-    }
+  function enregistrerModification(etudiantModifie) {
+    setEtudiants((anciensEtudiants) =>
+      anciensEtudiants.map((etudiant) =>
+        etudiant.id === etudiantModifie.id ? etudiantModifie : etudiant
+      )
+    );
+    setEtudiantAModifier(null);
   }
 
   const etudiantsFiltres = etudiants.filter((etudiant) =>
@@ -95,6 +90,13 @@ function App() {
     <div>
       <Header />
       <Navbar />
+      <StudentForm
+        key={etudiantAModifier ? etudiantAModifier.id : "ajout"}
+        onAjouterEtudiant={ajouterEtudiant}
+        onModifierEtudiant={enregistrerModification}
+        etudiantAModifier={etudiantAModifier}
+        onAnnuler={() => setEtudiantAModifier(null)}
+      />
       <div className="actions">
         <input
           type="text"
@@ -102,7 +104,6 @@ function App() {
           value={recherche}
           onChange={(e) => setRecherche(e.target.value)}
         />
-        <button onClick={ajouterEtudiant}>+ Ajouter un étudiant</button>
       </div>
       <div className="container">
         {etudiantsFiltres.length === 0 && <p>Aucun étudiant trouvé.</p>}
@@ -110,6 +111,7 @@ function App() {
           <StudentCard
             key={etudiant.id}
             id={etudiant.id}
+            etudiant={etudiant}
             prenom={etudiant.prenom}
             nom={etudiant.nom}
             email={etudiant.email}

@@ -33,7 +33,7 @@ function StudentCard(props) {
           : "Afficher les coordonnées"}
       </button>
 
-      <button onClick={() => props.onModifier(props.id)}>
+      <button onClick={() => props.onModifier(props.etudiant)}>
         Modifier
       </button>
 
